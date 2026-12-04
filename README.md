@@ -27,6 +27,7 @@ Engineer, Data Engineer) using an LLM, and posts them into the matching Telegram
 
 - Python 3.13+
 - [uv](https://docs.astral.sh/uv/) (recommended for environment + dependency management)
+- [just](https://github.com/casey/just#installation) (task runner — install with `uv tool install rust-just`, `winget install Casey.Just`, or `brew install just`)
 - Docker (only if you want to run PostgreSQL locally — see the database note in [Environment Variables](#environment-variables))
 - A Telegram Bot token + channel, meeting the environment variables below
 
@@ -68,7 +69,7 @@ Then fill in the values. For instructions on getting each key, see the
 [OpenRouter API Key](#openrouter-api-key) section.
 
 > The repository also has optional PostgreSQL storage. If you use it, start a local
-> instance with `make db` (Docker) and open a psql console with `make db-it` — these
+> instance with `just db` (Docker) and open a psql console with `just db-it` — these
 > require `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` to be set.
 
 ### OpenRouter API Key
@@ -87,8 +88,8 @@ To get an API Key:
 
 Run migrations and the main job-sending workflow with:
 
-```
-pymake run
+```bash
+just run
 ```
 
 This runs `alembic upgrade head`, then executes `src.main`.
