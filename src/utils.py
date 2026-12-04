@@ -1,3 +1,6 @@
+# Standard Library Packages
+import re
+
 # Third Party Packages
 import numpy as np
 import pandas as pd
@@ -42,6 +45,14 @@ def get_job_thread_id(job_category: str) -> dict[str, str]:
 
 def is_big_tech(company_name: str) -> bool:
     return company_name.lower().strip() in settings.big_tech_company_set
+
+
+def is_government(company_name: str) -> bool:
+    normalized = company_name.lower().strip()
+    return any(
+        re.search(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", normalized)
+        for name in settings.government_company_set
+    )
 
 
 def _boldify_text(text: str):

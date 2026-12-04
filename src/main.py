@@ -9,7 +9,7 @@ import pandas as pd
 from loguru import logger
 
 # Local Project
-from src.constants import ALL_ROLES, BIG_TECH_JOB_CATEGORIES
+from src.constants import ALL_ROLES, BIG_TECH_JOB_CATEGORIES, GOVERNMENT_JOB_CATEGORIES
 from src.core import settings
 from src.db import (
     JobResultsRepository,
@@ -30,6 +30,7 @@ from src.utils import (
     format_job_description,
     get_job_thread_id,
     is_big_tech,
+    is_government,
     postprocess_df,
     preprocess_df,
 )
@@ -222,6 +223,17 @@ async def main():
                 df=big_tech_df,
                 company=company,
                 thread_id=settings.big_tech_thread_id,
+            )
+
+        logger.info("Checking if {} is a government employer...", company)
+        if is_government(company):
+            logger.info("Sending to government thread!")
+            government_df = company_df[company_df["job_category"].isin(GOVERNMENT_JOB_CATEGORIES)]
+            await send_tele_msg_batch(
+                telegram_bot=tele_bot,
+                df=government_df,
+                company=company,
+                thread_id=settings.government_thread_id,
             )
 
     logger.info("Workflow run succeeded. Updating workflow in 'workflow_runs' table.")

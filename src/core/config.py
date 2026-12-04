@@ -28,6 +28,37 @@ DEFAULT_BIG_TECH_COMPANIES = (
     "govtech singapore,palantir technologies,revolut"
 )
 
+DEFAULT_GOVERNMENT_COMPANIES = (
+    "govtech singapore,government technology agency,"
+    "a*star,agency for science technology and research,"
+    "defence science and technology agency,dsta,csit,"
+    "ministry of defence,mindef,ministry of health,moh,"
+    "ministry of education,moe,ministry of finance,mof,"
+    "ministry of trade and industry,mti,"
+    "ministry of communications and information,mci,"
+    "ministry of manpower,mom,ministry of home affairs,mha,"
+    "ministry of foreign affairs,mfa,ministry of law,minlaw,"
+    "ministry of national development,mnd,"
+    "ministry of sustainability and the environment,mse,"
+    "ministry of social and family development,msf,"
+    "ministry of digital development and information,mddi,"
+    "public service division,psd,"
+    "smart nation and digital government office,sndgo,"
+    "monetary authority of singapore,mas,"
+    "infocomm media development authority,imda,"
+    "singapore department of statistics,singstat,"
+    "housing & development board,housing and development board,hdb,"
+    "land transport authority,lta,"
+    "national environment agency,nea,"
+    "public utilities board,pub,"
+    "inland revenue authority of singapore,iras,"
+    "central provident fund board,cpf board,cpf,"
+    "civil aviation authority of singapore,caas,"
+    "singapore police force,"
+    "national library board,nlb,"
+    "government of singapore,singapore government"
+)
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -75,6 +106,16 @@ class Settings(BaseSettings):
             company.strip() for company in self.big_tech_companies.split(",") if company.strip()
         )
 
+    # Comma-separated list of government employers for the Government thread.
+    # Override via the GOVERNMENT_COMPANIES env var / GitHub Actions variable.
+    government_companies: str = DEFAULT_GOVERNMENT_COMPANIES
+
+    @property
+    def government_company_set(self) -> frozenset[str]:
+        return frozenset(
+            company.strip() for company in self.government_companies.split(",") if company.strip()
+        )
+
     # Telegram
     telegram_bot_api: str
     telegram_channel_id: str
@@ -94,6 +135,7 @@ class Settings(BaseSettings):
     senior_tech_thread_id: str
     not_relevant_thread_id: str
     big_tech_thread_id: str
+    government_thread_id: str
 
     # Postgres
     postgres_db_url: str
