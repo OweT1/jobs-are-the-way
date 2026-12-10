@@ -9,7 +9,7 @@ import pandas as pd
 from loguru import logger
 
 # Local Project
-from src.constants import ALL_ROLES, BIG_TECH_JOB_CATEGORIES, GOVERNMENT_JOB_CATEGORIES
+from src.constants import ALL_ROLES, TECH_JOB_CATEGORIES
 from src.core import settings
 from src.db import (
     JobResultsRepository,
@@ -217,7 +217,7 @@ async def main():
         logger.info("Checking if {} is big tech...", company)
         if is_big_tech(company):
             logger.info("Sending to big tech thread!")
-            big_tech_df = company_df[company_df["job_category"].isin(BIG_TECH_JOB_CATEGORIES)]
+            big_tech_df = company_df[company_df["job_category"].isin(TECH_JOB_CATEGORIES)]
             await send_tele_msg_batch(
                 telegram_bot=tele_bot,
                 df=big_tech_df,
@@ -228,7 +228,7 @@ async def main():
         logger.info("Checking if {} is a government employer...", company)
         if is_government(company):
             logger.info("Sending to government thread!")
-            government_df = company_df[company_df["job_category"].isin(GOVERNMENT_JOB_CATEGORIES)]
+            government_df = company_df[company_df["job_category"].isin(TECH_JOB_CATEGORIES)]
             await send_tele_msg_batch(
                 telegram_bot=tele_bot,
                 df=government_df,
