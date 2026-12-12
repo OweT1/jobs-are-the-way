@@ -30,6 +30,7 @@ from src.utils import (
     format_job_description,
     get_job_thread_id,
     is_big_tech,
+    is_china_tech,
     is_government,
     postprocess_df,
     preprocess_df,
@@ -223,6 +224,17 @@ async def main():
                 df=big_tech_df,
                 company=company,
                 thread_id=settings.big_tech_thread_id,
+            )
+
+        logger.info("Checking if {} is a China tech company...", company)
+        if is_china_tech(company):
+            logger.info("Sending to China tech thread!")
+            china_tech_df = company_df[company_df["job_category"].isin(TECH_JOB_CATEGORIES)]
+            await send_tele_msg_batch(
+                telegram_bot=tele_bot,
+                df=china_tech_df,
+                company=company,
+                thread_id=settings.china_tech_thread_id,
             )
 
         logger.info("Checking if {} is a government employer...", company)

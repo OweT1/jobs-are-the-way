@@ -22,10 +22,27 @@ ENVIRONMENTS = [env.value for env in Environment]
 DEFAULT_LOCATION = "Singapore"
 
 DEFAULT_BIG_TECH_COMPANIES = (
-    "apple,google,meta,microsoft,netflix,amazon,amazon.com,"
-    "amazon web services (aws),nvidia,amd,databricks,snowflake,"
-    "cursor,openai,binance,ibm,stripe,wise,mastercard,visa,"
-    "govtech singapore,palantir technologies,revolut"
+    "apple,google,google deepmind,meta,microsoft,netflix,amazon,amazon.com,"
+    "amazon web services (aws),databricks,snowflake,autodesk,ibm,sap,bloomberg,"
+    "tesla,oracle,salesforce,adobe,workday,atlassian,airbnb,spotify,"
+    "mongodb,confluent,elastic,gitlab,hashicorp,cursor,openai,anthropic,duckduckgo,"
+    "stripe,wise,mastercard,visa,revolut,airwallex,paypal,"
+    "palantir technologies,coinbase,adyen,circle,"
+    "govtech singapore,open government products,"
+    "gic,temasek,temasek trust,temasek foundation,"
+    "goldman sachs,jpmorganchase,bank of america,millennium,ubs,"
+    "hudson river trading,hudson singapore,jane street,citadel securities,citadel,"
+    "two sigma,optiver,jump trading,drw,tower research capital,point72,"
+    "akuna capital,virtu financial,squarepoint,qube research & technologies,qrt,"
+    "blackrock,blackstone"
+)
+
+DEFAULT_CHINA_TECH_COMPANIES = (
+    "okx,plaud,binance,tiktok,bytedance,tencent,alibaba cloud,alibaba,"
+    "ant group,alipay,huawei,huawei cloud,xiaomi,baidu,jd.com,jd,meituan,"
+    "pinduoduo,pdd,netease,didi,kuaishou,bilibili,zhipu,zhipu ai,"
+    "moonshot,moonshot ai,deepseek,minimax,sensetime,dji,byd,nio,xpeng,"
+    "li auto,smic,lenovo,zte,oppo,vivo,iqiyi,weibo,honor,trip.com,ele.me"
 )
 
 DEFAULT_GOVERNMENT_COMPANIES = (
@@ -106,6 +123,16 @@ class Settings(BaseSettings):
             company.strip() for company in self.big_tech_companies.split(",") if company.strip()
         )
 
+    # Comma-separated list of Chinese tech companies for the China Tech thread.
+    # Override via the CHINA_TECH_COMPANIES env var / GitHub Actions variable.
+    china_tech_companies: str = DEFAULT_CHINA_TECH_COMPANIES
+
+    @property
+    def china_tech_company_set(self) -> frozenset[str]:
+        return frozenset(
+            company.strip() for company in self.china_tech_companies.split(",") if company.strip()
+        )
+
     # Comma-separated list of government employers for the Government thread.
     # Override via the GOVERNMENT_COMPANIES env var / GitHub Actions variable.
     government_companies: str = DEFAULT_GOVERNMENT_COMPANIES
@@ -135,6 +162,7 @@ class Settings(BaseSettings):
     senior_tech_thread_id: str
     not_relevant_thread_id: str
     big_tech_thread_id: str
+    china_tech_thread_id: str
     government_thread_id: str
 
     # Postgres

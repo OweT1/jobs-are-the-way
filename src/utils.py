@@ -47,6 +47,10 @@ def is_big_tech(company_name: str) -> bool:
     return company_name.lower().strip() in settings.big_tech_company_set
 
 
+def is_china_tech(company_name: str) -> bool:
+    return company_name.lower().strip() in settings.china_tech_company_set
+
+
 def is_government(company_name: str) -> bool:
     normalized = company_name.lower().strip()
     return any(
