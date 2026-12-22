@@ -33,15 +33,16 @@ class DecisionsClient:
     @decisions_retry_decorator
     async def get_decisions(
         self,
-        state: str,
+        state: str | list[dict[str, Any]] | dict[str, Any],
         questions: dict[str, Any],
         model: str,
     ) -> DecisionResponse:
         logger.info("Calling OpenRouter decisions with model {}", model)
 
+        trajectory = [{"role": "user", "content": state}] if isinstance(state, str) else state
         payload = {
             "model": model,
-            "state": state,
+            "state": trajectory,
             "questions": {
                 name: question.model_dump(exclude_none=True)
                 if isinstance(question, BaseModel)
@@ -54,7 +55,13 @@ class DecisionsClient:
             response = await self.client.post("/decisions", json=payload)
             logger.info("Decisions response: {}", response.text)
             response.raise_for_status()
-            return DecisionResponse.model_validate(response.json())
+            data = response.json()
+            if "error" in data:
+                error = data["error"]
+                raise RuntimeError(
+                    f"Decisions API error code: {error.get('code')}, message: {error.get('message')}"
+                )
+            return DecisionResponse.model_validate(data)
         except Exception as e:
             logger.error("Exception occurred: {}", e)
             raise RuntimeError(f"Decisions API error: {e}") from e
