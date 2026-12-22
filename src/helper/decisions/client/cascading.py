@@ -29,7 +29,7 @@ class CascadingDecisionsClient:
 
     async def get_decisions(
         self,
-        state: str,
+        state: str | list[dict[str, Any]] | dict[str, Any],
         questions: dict[str, Any],
         model: str,
     ) -> DecisionResponse:
@@ -59,7 +59,7 @@ class CascadingDecisionsClient:
 
 async def get_decisions_cascade(
     client: DecisionsClient | CascadingDecisionsClient,
-    state: str,
+    state: str | list[dict[str, Any]] | dict[str, Any],
     questions: dict[str, Any],
     models: Sequence[str] | None = None,
 ) -> DecisionResponse:

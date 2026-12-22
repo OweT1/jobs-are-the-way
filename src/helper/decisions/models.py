@@ -14,30 +14,35 @@ class DecisionQuestion(BaseModel):
     choices: list[str] | None = None
 
 
-class NoulAnswer(BaseModel):
+class DecisionAnswerBase(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    confidence: float | None = None
+    probabilities: dict[str, float] | None = None
+    legend: dict[str, str] | None = None
+
+
+class NoulAnswer(DecisionAnswerBase):
     type: Literal["noul"]
     noul: float
-    confidence: float
 
 
-class ChoiceAnswer(BaseModel):
+class ChoiceAnswer(DecisionAnswerBase):
     type: Literal["choice"]
     choice: str
-    probabilities: dict[str, float] = Field(default_factory=dict)
-    confidence: float
 
 
-class ScoreAnswer(BaseModel):
+class ScoreAnswer(DecisionAnswerBase):
     type: Literal["score"]
     score: float
-    probabilities: dict[str, float] = Field(default_factory=dict)
-    confidence: float
 
 
 DecisionAnswer = NoulAnswer | ChoiceAnswer | ScoreAnswer
 
 
 class DecisionUsage(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
     input_tokens: int
     output_tokens: int
     cost: float
@@ -45,6 +50,8 @@ class DecisionUsage(BaseModel):
 
 
 class DecisionResponse(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
     id: str
     model: str
     provider: str
