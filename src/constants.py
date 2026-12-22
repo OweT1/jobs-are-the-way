@@ -1,3 +1,9 @@
+DEFAULT_DECISIONS_MODELS = (
+    "perplexity/pplx-decider-v1.3:free",
+    "langchain/raven-1:free",
+    "perplexity/pplx-decider-flash-v1.3:free",
+)
+
 AIML_ENGINEER_ROLES = [
     "AI Engineer",
     "Artificial Intelligence Engineer",
