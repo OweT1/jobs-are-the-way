@@ -81,3 +81,9 @@ llm_retry_decorator = create_retry_decorator_with_predicate(
     initial_wait=15,
     max_wait=45,
 )
+decisions_retry_decorator = create_retry_decorator_with_predicate(
+    retry_predicate=retry_if_exception(_is_retryable_llm_error),
+    max_attempts=5,
+    initial_wait=15,
+    max_wait=45,
+)

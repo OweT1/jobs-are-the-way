@@ -7,6 +7,9 @@ from typing import Literal
 from dotenv import load_dotenv
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# Local Project
+from src.constants import DEFAULT_DECISIONS_MODELS
+
 load_dotenv()
 
 
@@ -95,6 +98,15 @@ class Settings(BaseSettings):
     # Falls back to the single {provider}_api_key when left empty.
     openrouter_api_keys: str = ""
     hf_api_keys: str = ""
+
+    # Comma-separated list of OpenRouter decisions models, tried in order.
+    # Falls back to DEFAULT_DECISIONS_MODELS when left empty.
+    decisions_models: str = ""
+
+    @property
+    def decisions_model_list(self) -> list[str]:
+        models = self._parse_keys(self.decisions_models)
+        return models or list(DEFAULT_DECISIONS_MODELS)
 
     @property
     def openrouter_keys(self) -> list[str]:
