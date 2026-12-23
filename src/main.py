@@ -203,8 +203,9 @@ async def main():
             # falling back to the next pair if one fails. Within each pair the
             # cascading client rotates across API keys/providers automatically.
             llm_cascade: list[tuple[LLMClient, str]] = [
+                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_35_SUPER_VL.value),
                 (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_3_ULTRA.value),
-                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_3_NANO.value),
+                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_35_LIGHTNING.value),
                 (openrouter_client, OpenRouterFreeModels.AVAILABLE.value),
             ]
             llm_results = await get_job_category_batch_cascade(company_df, llm_cascade)
