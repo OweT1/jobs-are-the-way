@@ -5,10 +5,8 @@ from typing import Literal
 
 # Third Party Packages
 from dotenv import load_dotenv
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
-# Local Project
-from src.constants import DEFAULT_DECISIONS_MODELS
 
 load_dotenv()
 
@@ -101,14 +99,10 @@ class Settings(BaseSettings):
 
     categorization_backend: Literal["chat", "decisions"] = "chat"
 
-    # Comma-separated list of OpenRouter decisions models, tried in order.
-    # Falls back to DEFAULT_DECISIONS_MODELS when left empty.
-    decisions_models: str = ""
-
-    @property
-    def decisions_model_list(self) -> list[str]:
-        models = self._parse_keys(self.decisions_models)
-        return models or list(DEFAULT_DECISIONS_MODELS)
+    @field_validator("categorization_backend", mode="before")
+    @classmethod
+    def _default_categorization_backend(cls, value):
+        return "chat" if value == "" else value
 
     @property
     def openrouter_keys(self) -> list[str]:

@@ -6,8 +6,8 @@ from typing import Any
 from loguru import logger
 
 # Local Project
-from src.core.config import settings
 from src.errors import is_rate_limit_error
+from src.helper.llm.decisions.constants import DEFAULT_DECISION_MODELS
 from src.helper.llm.decisions.models import DecisionAnswerError, DecisionResponse
 
 from .base import DecisionsClient
@@ -65,7 +65,7 @@ async def get_decisions_cascade(
 ) -> DecisionResponse:
     """Try each model in order until one returns a valid decisions response."""
     last_exception = None
-    for model in models if models is not None else settings.decisions_model_list:
+    for model in models if models is not None else DEFAULT_DECISION_MODELS:
         try:
             return await client.get_decisions(state=state, questions=questions, model=model)
         except DecisionAnswerError:

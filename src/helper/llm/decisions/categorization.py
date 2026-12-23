@@ -6,8 +6,8 @@ from loguru import logger
 
 # Local Project
 from src.constants import JOB_CATEGORIES
-from src.core.config import settings
 from src.helper.llm.decisions.client import CascadingDecisionsClient, DecisionsClient
+from src.helper.llm.decisions.constants import DEFAULT_DECISION_MODELS
 from src.helper.llm.decisions.models import DecisionAnswerError
 from src.helper.llm.decisions.prompts import get_category_decision_question
 
@@ -20,7 +20,7 @@ async def get_job_category_decision(
     """Classify a job via the OpenRouter decisions API, failing closed on refusal."""
     question = get_category_decision_question()
     last_exception = None
-    for model in models if models is not None else settings.decisions_model_list:
+    for model in models if models is not None else DEFAULT_DECISION_MODELS:
         try:
             response = await client.get_decisions(
                 state=job_details,
