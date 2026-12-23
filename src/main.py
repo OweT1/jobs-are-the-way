@@ -24,6 +24,11 @@ from src.helper.llm import (
     build_openrouter_cascading_client,
     get_category_prompt,
 )
+from src.helper.llm.decisions import (
+    DecisionsClient,
+    build_cascading_decisions_client,
+    get_job_category_decision,
+)
 from src.utils import (
     check_blacklist_company,
     format_company_message,
@@ -55,6 +60,29 @@ async def get_job_category_batch(client: LLMClient, df: pd.DataFrame, model: str
                 prompt=get_category_prompt(job_details=format_job_description(row)),
                 model=model,
                 reasoning_enabled=True,
+            )
+            for _, row in temp_df.iterrows()
+        ]
+        res = await asyncio.gather(*tasks)
+        llm_results.extend(res)
+
+        time_taken = time.time() - start_time
+        await asyncio.sleep(max(0, MIN_INTERVAL - time_taken))
+    return llm_results
+
+
+async def get_job_category_decisions_batch(
+    client: DecisionsClient, df: pd.DataFrame, models: list[str] | None = None
+) -> list[str]:
+    llm_results = []
+    for i in range(0, len(df), BATCH_SIZE):
+        start_time = time.time()
+        temp_df = df.iloc[i : i + BATCH_SIZE]
+        tasks = [
+            get_job_category_decision(
+                client=client,
+                job_details=format_job_description(row),
+                models=models,
             )
             for _, row in temp_df.iterrows()
         ]
@@ -98,6 +126,7 @@ async def send_tele_msg_batch(
 async def main():
     tele_bot = TeleBot()
     openrouter_client = build_openrouter_cascading_client()
+    decisions_client = build_cascading_decisions_client()
     db = PostgresDB()
     hours_old: int = get_hours_old()
     workflow_id = str(uuid.uuid4())
@@ -165,15 +194,20 @@ async def main():
             )
             continue
 
-        # Model-tier fallback: try each (client, model_name) pair in order,
-        # falling back to the next pair if one fails. Within each pair the
-        # cascading client rotates across API keys/providers automatically.
-        llm_cascade: list[tuple[LLMClient, str]] = [
-            (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_3_ULTRA.value),
-            (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_3_NANO.value),
-            (openrouter_client, OpenRouterFreeModels.AVAILABLE.value),
-        ]
-        llm_results = await get_job_category_batch_cascade(company_df, llm_cascade)
+        if settings.categorization_backend == "decisions":
+            llm_results = await get_job_category_decisions_batch(
+                decisions_client, company_df, settings.decisions_model_list
+            )
+        else:
+            # Model-tier fallback: try each (client, model_name) pair in order,
+            # falling back to the next pair if one fails. Within each pair the
+            # cascading client rotates across API keys/providers automatically.
+            llm_cascade: list[tuple[LLMClient, str]] = [
+                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_3_ULTRA.value),
+                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_3_NANO.value),
+                (openrouter_client, OpenRouterFreeModels.AVAILABLE.value),
+            ]
+            llm_results = await get_job_category_batch_cascade(company_df, llm_cascade)
 
         company_df["job_category"] = llm_results
 

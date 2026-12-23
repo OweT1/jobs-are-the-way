@@ -99,6 +99,8 @@ class Settings(BaseSettings):
     openrouter_api_keys: str = ""
     hf_api_keys: str = ""
 
+    categorization_backend: Literal["chat", "decisions"] = "chat"
+
     # Comma-separated list of OpenRouter decisions models, tried in order.
     # Falls back to DEFAULT_DECISIONS_MODELS when left empty.
     decisions_models: str = ""
