@@ -25,6 +25,7 @@ from src.helper.llm import (
     get_category_prompt,
 )
 from src.helper.llm.decisions import (
+    DEFAULT_DECISION_MODELS,
     DecisionsClient,
     build_cascading_decisions_client,
     get_job_category_decision,
@@ -196,7 +197,7 @@ async def main():
 
         if settings.categorization_backend == "decisions":
             llm_results = await get_job_category_decisions_batch(
-                decisions_client, company_df, settings.decisions_model_list
+                decisions_client, company_df, DEFAULT_DECISION_MODELS
             )
         else:
             # Model-tier fallback: try each (client, model_name) pair in order,
