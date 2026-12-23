@@ -5,6 +5,7 @@ from typing import Literal
 
 # Third Party Packages
 from dotenv import load_dotenv
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Local Project
@@ -100,6 +101,11 @@ class Settings(BaseSettings):
     hf_api_keys: str = ""
 
     categorization_backend: Literal["chat", "decisions"] = "chat"
+
+    @field_validator("categorization_backend", mode="before")
+    @classmethod
+    def _default_categorization_backend(cls, value):
+        return "chat" if value == "" else value
 
     # Comma-separated list of OpenRouter decisions models, tried in order.
     # Falls back to DEFAULT_DECISIONS_MODELS when left empty.
