@@ -10,7 +10,7 @@ class DecisionQuestion(BaseModel):
 
     type: str
     instructions: str
-    criteria: list[str] | None = None
+    criteria: dict[str, str] | list[str] | None = None
     choices: list[str] | None = None
 
 
@@ -40,6 +40,10 @@ class ScoreAnswer(DecisionAnswerBase):
 DecisionAnswer = NoulAnswer | ChoiceAnswer | ScoreAnswer
 
 
+class DecisionAnswerError(RuntimeError):
+    """Raised when a decision response is missing or has an unexpected answer."""
+
+
 class DecisionUsage(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -63,7 +67,7 @@ class DecisionResponse(BaseModel):
     ) -> DecisionAnswer:
         answer = self.answers.get(name)
         if answer is None or answer.type != answer_type:
-            raise RuntimeError(
+            raise DecisionAnswerError(
                 f"Decision question {name!r} did not return a {answer_type!r} answer; route to a human"
             )
         return answer

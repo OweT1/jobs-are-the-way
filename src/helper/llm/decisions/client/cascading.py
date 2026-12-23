@@ -8,7 +8,7 @@ from loguru import logger
 # Local Project
 from src.core.config import settings
 from src.errors import is_rate_limit_error
-from src.helper.decisions.models import DecisionResponse
+from src.helper.llm.decisions.models import DecisionAnswerError, DecisionResponse
 
 from .base import DecisionsClient
 
@@ -68,6 +68,8 @@ async def get_decisions_cascade(
     for model in models if models is not None else settings.decisions_model_list:
         try:
             return await client.get_decisions(state=state, questions=questions, model=model)
+        except DecisionAnswerError:
+            raise
         except Exception as e:
             last_exception = e
             logger.warning(

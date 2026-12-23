@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 # Local Project
 from src.core.config import settings
-from src.helper.decisions.models import DecisionResponse
+from src.helper.llm.decisions.models import DecisionResponse
 from src.helper.retry import decisions_retry_decorator
 
 
