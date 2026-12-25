@@ -97,12 +97,14 @@ class Settings(BaseSettings):
     openrouter_api_keys: str = ""
     hf_api_keys: str = ""
 
-    categorization_backend: Literal["chat", "decisions"] = "chat"
+    use_decisions: Literal[0, 1] = 0
 
-    @field_validator("categorization_backend", mode="before")
+    @field_validator("use_decisions", mode="before")
     @classmethod
-    def _default_categorization_backend(cls, value):
-        return "chat" if value == "" else value
+    def _default_use_decisions(cls, value):
+        if value == "" or value is None:
+            return 0
+        return int(value)
 
     @property
     def openrouter_keys(self) -> list[str]:

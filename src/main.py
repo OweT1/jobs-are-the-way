@@ -9,7 +9,7 @@ import pandas as pd
 from loguru import logger
 
 # Local Project
-from src.constants import ALL_ROLES, TECH_JOB_CATEGORIES
+from src.constants import ALL_ROLES, JOB_CATEGORIES, TECH_JOB_CATEGORIES
 from src.core import settings
 from src.db import (
     JobResultsRepository,
@@ -19,16 +19,17 @@ from src.db import (
 )
 from src.helper import TeleBot, search_jobs
 from src.helper.llm import (
+    DEFAULT_LLM_MODELS,
     LLMClient,
-    OpenRouterFreeModels,
     build_openrouter_cascading_client,
     get_category_prompt,
 )
 from src.helper.llm.decisions import (
     DEFAULT_DECISION_MODELS,
+    DecisionAnswerError,
     DecisionsClient,
     build_cascading_decisions_client,
-    get_job_category_decision,
+    get_category_decision_question,
 )
 from src.utils import (
     check_blacklist_company,
@@ -51,67 +52,97 @@ TELEGRAM_JOB_BATCH_PER_MSG = 5
 
 
 # --- Helper functions --- #
-async def get_job_category_batch(client: LLMClient, df: pd.DataFrame, model: str) -> list[str]:
-    llm_results = []
-    for i in range(0, len(df), BATCH_SIZE):
-        start_time = time.time()
-        temp_df = df.iloc[i : i + BATCH_SIZE]
-        tasks = [
-            client.get_job_category(
-                prompt=get_category_prompt(job_details=format_job_description(row)),
-                model=model,
-                reasoning_enabled=True,
-            )
-            for _, row in temp_df.iterrows()
-        ]
-        res = await asyncio.gather(*tasks)
-        llm_results.extend(res)
-
-        time_taken = time.time() - start_time
-        await asyncio.sleep(max(0, MIN_INTERVAL - time_taken))
-    return llm_results
+CategoryCascadeTier = tuple[str, LLMClient | DecisionsClient, str]
 
 
-async def get_job_category_decisions_batch(
-    client: DecisionsClient, df: pd.DataFrame, models: list[str] | None = None
-) -> list[str]:
-    llm_results = []
-    for i in range(0, len(df), BATCH_SIZE):
-        start_time = time.time()
-        temp_df = df.iloc[i : i + BATCH_SIZE]
-        tasks = [
-            get_job_category_decision(
-                client=client,
-                job_details=format_job_description(row),
-                models=models,
-            )
-            for _, row in temp_df.iterrows()
-        ]
-        res = await asyncio.gather(*tasks)
-        llm_results.extend(res)
+def build_category_cascade(
+    llm_client: LLMClient,
+    decisions_client: DecisionsClient,
+    use_decisions: int = 0,
+) -> list[CategoryCascadeTier]:
+    """Classification tiers: (model_type, client, model_name).
 
-        time_taken = time.time() - start_time
-        await asyncio.sleep(max(0, MIN_INTERVAL - time_taken))
-    return llm_results
+    When use_decisions == 1, decisions tiers come first and fall back to
+    chat/LLM tiers when decisions models are rate-limited or unavailable.
+    """
+    cascade: list[CategoryCascadeTier] = []
+    if use_decisions == 1:
+        cascade.extend(
+            [("decisions", decisions_client, model) for model in DEFAULT_DECISION_MODELS]
+        )
+    cascade.extend([("llm", llm_client, model) for model in DEFAULT_LLM_MODELS])
+    return cascade
 
 
-async def get_job_category_batch_cascade(
-    df: pd.DataFrame,
-    cascade: list[tuple[LLMClient, str]],
-) -> list[str]:
-    """Classify jobs by iterating over (client, model) tiers until one succeeds."""
+async def get_job_category_single(
+    job_details: str,
+    cascade: list[CategoryCascadeTier],
+) -> str:
+    """Classify a single job, falling back across mixed decision/LLM tiers."""
     last_exception = None
-    for client, model in cascade:
+    decision_question = None
+    for model_type, client, model in cascade:
         try:
-            return await get_job_category_batch(client, df, model)
+            if model_type == "decisions":
+                if decision_question is None:
+                    decision_question = get_category_decision_question()
+                response = await client.get_decisions(
+                    state=job_details,
+                    questions={"job_category": decision_question},
+                    model=model,
+                )
+                answer = response.get_answer("job_category", "choice")
+                if answer.choice not in JOB_CATEGORIES:
+                    raise DecisionAnswerError(
+                        f"Decision returned invalid job category {answer.choice!r}; route to a human"
+                    )
+                return answer.choice
+
+            if model_type == "llm":
+                return await client.get_job_category(
+                    prompt=get_category_prompt(job_details=job_details),
+                    model=model,
+                    reasoning_enabled=True,
+                )
+
+            raise ValueError(f"Unknown model_type {model_type!r} for model {model!r}")
+        except DecisionAnswerError:
+            raise
         except Exception as e:
             last_exception = e
             logger.warning(
-                "LLM model {} has errored out due to {}. Trying the next (LLMClient, model_name) pair...",
+                "{} model {} errored out due to {}. Trying the next tier...",
+                model_type,
                 model,
                 e,
             )
-    raise last_exception
+    if last_exception is not None:
+        raise last_exception
+    raise RuntimeError("No classification models configured.")
+
+
+async def get_job_category_batch(
+    df: pd.DataFrame,
+    cascade: list[CategoryCascadeTier],
+) -> list[str]:
+    """Classify jobs per-row, with per-row tier fallback across the cascade."""
+    llm_results = []
+    for i in range(0, len(df), BATCH_SIZE):
+        start_time = time.time()
+        temp_df = df.iloc[i : i + BATCH_SIZE]
+        tasks = [
+            get_job_category_single(
+                job_details=format_job_description(row),
+                cascade=cascade,
+            )
+            for _, row in temp_df.iterrows()
+        ]
+        res = await asyncio.gather(*tasks)
+        llm_results.extend(res)
+
+        time_taken = time.time() - start_time
+        await asyncio.sleep(max(0, MIN_INTERVAL - time_taken))
+    return llm_results
 
 
 async def send_tele_msg_batch(
@@ -195,21 +226,10 @@ async def main():
             )
             continue
 
-        if settings.categorization_backend == "decisions":
-            llm_results = await get_job_category_decisions_batch(
-                decisions_client, company_df, DEFAULT_DECISION_MODELS
-            )
-        else:
-            # Model-tier fallback: try each (client, model_name) pair in order,
-            # falling back to the next pair if one fails. Within each pair the
-            # cascading client rotates across API keys/providers automatically.
-            llm_cascade: list[tuple[LLMClient, str]] = [
-                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_35_SUPER_VL.value),
-                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_3_ULTRA.value),
-                (openrouter_client, OpenRouterFreeModels.NVIDIA_NEMO_35_LIGHTNING.value),
-                (openrouter_client, OpenRouterFreeModels.AVAILABLE.value),
-            ]
-            llm_results = await get_job_category_batch_cascade(company_df, llm_cascade)
+        category_cascade = build_category_cascade(
+            openrouter_client, decisions_client, settings.use_decisions
+        )
+        llm_results = await get_job_category_batch(company_df, category_cascade)
 
         company_df["job_category"] = llm_results
 

@@ -6,6 +6,7 @@ from .client import (
     build_openrouter_cascading_client,
 )
 from .constants import (
+    DEFAULT_LLM_MODELS,
     HuggingFaceFreeModels,
     JobCategoryOutput,
     OpenRouterFreeModels,
@@ -26,6 +27,7 @@ from .prompts import get_category_prompt, get_job_descriptions
 
 __all__ = [
     "CascadingDecisionsClient",
+    "DEFAULT_LLM_MODELS",
     "DecisionAnswerError",
     "DecisionQuestion",
     "DecisionResponse",
