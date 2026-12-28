@@ -1,9 +1,6 @@
 # Standard Library Packages
 from enum import Enum
 
-# Local Project
-from src.constants import DEFAULT_DECISIONS_MODELS
-
 
 # --- Decisions Client Model Enums --- #
 class OpenRouterDecisionModels(Enum):
@@ -11,4 +8,7 @@ class OpenRouterDecisionModels(Enum):
     PPLX_DECIDER_FLASH = "perplexity/pplx-decider-flash-v1.3:free"
 
 
-DEFAULT_DECISION_MODELS = list(DEFAULT_DECISIONS_MODELS)
+DEFAULT_DECISION_MODELS = [
+    OpenRouterDecisionModels.PPLX_DECIDER.value,
+    OpenRouterDecisionModels.PPLX_DECIDER_FLASH.value,
+]
