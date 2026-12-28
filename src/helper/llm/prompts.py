@@ -28,6 +28,11 @@ def get_category_prompt(job_details: str) -> str:
     </instructions>
 
     <special_instructions>
+    You MUST categorise by the specific technical role named in the title, even if it also includes "Graduate"
+    or "Intern" (e.g. "AI Engineer Graduate" → 'AIML_ENGINEER', not 'TECH_PROG').
+    Only categorise as 'TECH_PROG' when the posting is a broad, named graduate or internship technology
+    programme without a single specific technical function.
+
     You MUST categorise the job as 'NOT_RELEVANT' if any of the conditions are met:
     - The role matches any of the technology roles, BUT it requires candidates to have mandatory working proficiency in languages other than English or Chinese/Mandarin.
         - If the job requires working proficiency in Malay, Thai, Korean, Japanese or any language other than English or Chinese/Mandarin, it should be categorised as 'NOT_RELEVANT'.
