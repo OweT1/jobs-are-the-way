@@ -142,20 +142,26 @@ JOB_CATEGORIES_DESCRIPTIONS = {
         Engineering, Data, AI/ML, Product, Infrastructure). The defining feature is the programme
         structure itself — cohort-based hiring, rotation tracks, or formal graduate schemes — rather than
         a single specialist function. These roles may sit across any tech sub-discipline and should be
-        classified here rather than into a specific technical category.
+        classified here rather than into a specific technical category. Graduate/internship programme
+        postings usually include a list of roles or streams that candidates can apply for via the
+        programme; the presence of such a list of selectable roles clearly indicates a TECH_PROG, even
+        when specific technical job titles appear in the list.
 
         BOUNDARY CASES:
-        - If the job posting is a named graduate programme or internship programme with broad tech scope → TECH_PROG
-        - If the title combines a specific technical function with "Graduate" or "Intern"
-          (e.g., "AI Engineer Graduate", "Software Engineering Intern") → classify by the
-          underlying technical function (AIML_ENGINEER, SOFTWARE_ENGINEER, etc.), not TECH_PROG
+        - If the job posting is a named graduate programme or internship programme with broad tech scope,
+          or lists multiple roles/streams that candidates can apply for via the programme → TECH_PROG
+        - If the title combines a specific technical function with "Graduate" or "Intern" and the posting
+          does not offer a list of selectable roles/streams (e.g., "AI Engineer Graduate",
+          "Software Engineering Intern") → classify by the underlying technical function
+          (AIML_ENGINEER, SOFTWARE_ENGINEER, etc.), not TECH_PROG
         - If the programme is for non-tech functions (e.g., finance, HR graduate programmes) → NOT_RELEVANT
 
         Common Job Titles: Graduate Technology Programme, Technology Graduate, Technology Internship
         Programme, Technology Associate Programme, Rotational Technology Analyst, Digital Graduate Scheme
 
         Common Signals: Words like "programme", "cohort", "graduate scheme", "rotational", "track",
-        paired with broad technology or digital scope; no requirement for prior full-time experience
+        paired with broad technology or digital scope; a list of roles/streams candidates can apply for;
+        no requirement for prior full-time experience
     """,
     "SOFTWARE_ENGINEER": """
         Software Engineer
