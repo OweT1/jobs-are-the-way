@@ -42,7 +42,6 @@ JOB_CATEGORIES = [
     "SOFTWARE_ENGINEER",
     "TECH_PROG",
     "OTHERS",
-    "SENIOR_TECH",
     "NOT_RELEVANT",
 ]
 
@@ -173,8 +172,6 @@ JOB_CATEGORIES_DESCRIPTIONS = {
         - If the role's primary domain is data pipelines and warehousing → DATA_ENGINEER
         - If the role's primary domain is training and deploying ML models → AIML_ENGINEER
         - Mobile development, QA, DevOps, or SRE → OTHERS
-        - If the role requires 2+ years of full-time experience and carries a senior signal in the title
-          (Senior, Lead, Principal, etc.) → SENIOR_TECH
 
         Common Job Titles: Software Engineer, Software Development Engineer (SDE), Software Developer,
         Backend Engineer, Backend Developer, Frontend Engineer, Frontend Developer, Fullstack Engineer,
@@ -201,7 +198,6 @@ JOB_CATEGORIES_DESCRIPTIONS = {
         - Site Reliability Engineer (SRE) → OTHERS
         - Cybersecurity / Information Security Engineer → OTHERS
         - IT support, IT operations, systems administration → OTHERS
-        - If the role is non-junior and carries senior signals in the title → SENIOR_TECH (takes priority)
 
         Common Job Titles: Mobile Developer, iOS Engineer, Android Engineer, QA Engineer, Test Engineer,
         SDET, DevOps Engineer, Site Reliability Engineer (SRE), Infrastructure Engineer, Cloud Engineer,
@@ -210,32 +206,6 @@ JOB_CATEGORIES_DESCRIPTIONS = {
         Common Technologies: Swift, Kotlin, React Native, Flutter; Selenium, Cypress, Playwright, Appium;
         Terraform, Ansible, Helm, Prometheus, Grafana; Cloud platforms (AWS, GCP, Azure) from an
         infrastructure/operations perspective; Networking, Linux administration
-    """,
-    "SENIOR_TECH": """
-        Senior / Mid-Level Technology Roles
-
-        WHAT THEY DO: Technology roles across any discipline (software engineering, data, AI/ML, DevOps,
-        etc.) that explicitly require prior full-time working experience — defined as a minimum of 2 years
-        — at the time of application. The seniority signal in the job title or requirements is the primary
-        classifier criterion, not the technical domain. This category takes priority over all domain-specific
-        categories (SOFTWARE_ENGINEER, DATA_ENGINEER, etc.) when the seniority threshold is clearly met.
-
-        BOUNDARY CASES:
-        - "Senior Software Engineer", "Lead Data Engineer", "Principal ML Engineer" → SENIOR_TECH
-          (regardless of domain)
-        - Roles with managerial or people-leadership scope in tech (e.g. Engineering Manager,
-          VP Engineering) → SENIOR_TECH
-        - A role titled "Software Engineer" that incidentally lists 3+ years experience as preferred
-          but not required may still be entry/junior level — assess the spirit of the posting, not just
-          the keyword
-        - Graduate programmes or internships (even if competitive) → TECH_PROG, not SENIOR_TECH
-
-        Strong Title Signals (any of these in the title strongly indicate SENIOR_TECH):
-        Senior, Sr., Lead, Principal, Staff, Distinguished Fellow, Architect, Manager, Director,
-        Head of, Vice President (VP), President, C-suite (CTO, CDO, CIO)
-
-        Strong Requirement Signals: "X+ years of experience", "proven track record", "prior industry
-        experience required", mentioning leadership or mentoring responsibilities
     """,
     "NOT_RELEVANT": """
         Not Relevant
@@ -262,7 +232,7 @@ JOB_CATEGORIES_DESCRIPTIONS = {
 }
 
 REQUIRED_FIELDS = frozenset(["company", "title", "job_url"])
-NON_RELEVANT_CHANNEL_CATEGORIES = frozenset(["NOT_RELEVANT", "SENIOR_TECH"])
+NON_RELEVANT_CHANNEL_CATEGORIES = frozenset(["NOT_RELEVANT"])
 
 HOURS_OLD_FALLBACK: int = 3
 HOURS_OLD_MAX: int = 12
