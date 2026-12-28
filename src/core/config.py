@@ -169,7 +169,6 @@ class Settings(BaseSettings):
     software_engineer_intern_thread_id: str
     others_intern_thread_id: str
     tech_prog_thread_id: str
-    senior_tech_thread_id: str
     not_relevant_thread_id: str
     big_tech_thread_id: str
     china_tech_thread_id: str

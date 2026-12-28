@@ -37,7 +37,6 @@ def get_job_thread_id(job_category: str) -> dict[str, str]:
         "SOFTWARE_ENGINEER_INTERN": settings.software_engineer_intern_thread_id,
         "OTHERS_INTERN": settings.others_intern_thread_id,
         "TECH_PROG": settings.tech_prog_thread_id,
-        "SENIOR_TECH": settings.senior_tech_thread_id,
         "NOT_RELEVANT": settings.not_relevant_thread_id,
     }
     return job_thread_ids.get(job_category, settings.not_relevant_thread_id)
@@ -156,28 +155,6 @@ def postprocess_df(final_df: pd.DataFrame) -> pd.DataFrame:
         )
         return df
 
-    def _validate_senior_role(df):
-        def _check_senior_role(job_category: str, job_title: str):
-            if (
-                job_category not in NON_RELEVANT_CHANNEL_CATEGORIES
-                and "senior" in job_title.lower()
-            ):
-                logger.debug(
-                    "Job Title of {} with job category {} processed as Senior role",
-                    job_title,
-                    job_category,
-                )
-                return "SENIOR_TECH"
-            return job_category
-
-        df["job_category"] = df.apply(
-            lambda row: _check_senior_role(
-                job_category=row["job_category"], job_title=row["title"]
-            ),
-            axis=1,
-        )
-        return df
-
     # DB processing
     def _filter_cols(df):
         table_cols = JOBRESULTS_REPO._get_table_columns()
@@ -190,7 +167,6 @@ def postprocess_df(final_df: pd.DataFrame) -> pd.DataFrame:
 
     final_df = _clean_df(final_df)
     final_df = _add_intern(final_df)
-    final_df = _validate_senior_role(final_df)
     final_df = _filter_cols(final_df)
     final_df = _replace_nan(final_df)
     return final_df
