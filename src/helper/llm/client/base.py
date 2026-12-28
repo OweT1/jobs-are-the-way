@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 # Local Project
 from src.constants import JOB_CATEGORIES
-from src.helper.llm.constants import JobCategoryOutput
+from src.helper.llm.models import JobCategoryOutput
 from src.helper.retry import llm_retry_decorator
 
 

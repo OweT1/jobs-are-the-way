@@ -8,7 +8,6 @@ from .client import (
 from .constants import (
     DEFAULT_LLM_MODELS,
     HuggingFaceFreeModels,
-    JobCategoryOutput,
     OpenRouterFreeModels,
 )
 from .decisions import (
@@ -22,7 +21,10 @@ from .decisions import (
     get_category_decision_question,
     get_job_category_decision,
 )
-from .models import ResponseOutput
+from .models import (
+    JobCategoryOutput,
+    ResponseOutput,
+)
 from .prompts import get_category_prompt, get_job_descriptions
 
 __all__ = [

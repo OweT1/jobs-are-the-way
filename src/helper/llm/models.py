@@ -1,8 +1,16 @@
+# Standard Library Packages
+from typing import Literal
+
 # Third Party Packages
 from pydantic import BaseModel, Field
 
 # Local Project
 from src.constants import JOB_CATEGORIES
+
+
+# --- LLM Output Formats --- #
+class JobCategoryOutput(BaseModel):
+    job_category: Literal[*JOB_CATEGORIES]
 
 
 class ResponseOutput(BaseModel):
