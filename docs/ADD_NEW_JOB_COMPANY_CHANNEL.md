@@ -1,8 +1,6 @@
-# Adding a New Job Channel
+# Adding a New Company Job Channel
 
-This guide documents the steps required to add a new Telegram thread (channel) that the workflow
-posts jobs into. It covers both simple category threads and special cross-posting threads such as
-the Big Tech thread.
+This guide documents the steps required to add a new Telegram thread (channel) that the workflow posts jobs into. It covers special cross-posting threads such as the Big Tech thread.
 
 ## Prerequisites
 
