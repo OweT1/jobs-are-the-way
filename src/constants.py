@@ -40,6 +40,8 @@ JOB_CATEGORIES = [
     "DATA_SCIENTIST",
     "DATA_ANALYST",
     "SOFTWARE_ENGINEER",
+    "INFRA_ENGINEER",
+    "CYBERSECURITY",
     "TECH_PROG",
     "OTHERS",
     "NOT_RELEVANT",
@@ -177,41 +179,94 @@ JOB_CATEGORIES_DESCRIPTIONS = {
         - Backend, frontend, fullstack, API, and platform engineering roles → SOFTWARE_ENGINEER
         - If the role's primary domain is data pipelines and warehousing → DATA_ENGINEER
         - If the role's primary domain is training and deploying ML models → AIML_ENGINEER
-        - Mobile development, QA, DevOps, or SRE → OTHERS
+        - If the role's primary domain is cloud/platform reliability, infrastructure, or DevOps/SRE operations → INFRA_ENGINEER
+        - If the role's primary domain is security controls, detection, or offensive/defensive security → CYBERSECURITY
+        - Mobile development or QA/Test Automation → OTHERS
 
         Common Job Titles: Software Engineer, Software Development Engineer (SDE), Software Developer,
         Backend Engineer, Backend Developer, Frontend Engineer, Frontend Developer, Fullstack Engineer,
-        Fullstack Developer, Platform Engineer, API Engineer, Systems Engineer (software-focused)
+        Fullstack Developer, API Engineer, Systems Engineer (software-focused)
 
         Common Technologies: Java, Python, C++, C#, Go, Rust, JavaScript, TypeScript, Ruby, PHP;
         React, Angular, Vue, Next.js, HTML, CSS; RESTful APIs, GraphQL, gRPC, Microservices, Event-driven
         Architecture; MySQL, PostgreSQL, MongoDB, Redis, Elasticsearch; AWS, GCP, Azure; Docker,
         Kubernetes, CI/CD (GitHub Actions, Jenkins); Git, Linux, System Design, Unit & Integration Testing
     """,
+    "INFRA_ENGINEER": """
+        Infrastructure / Cloud / Platform / Site Reliability Engineer
+
+        WHAT THEY DO: Builds, operates, and scales the infrastructure and platforms that software systems
+        run on. Core work includes cloud infrastructure, platform engineering, CI/CD and release systems,
+        reliability engineering, observability, networking, and production operations. Primary output is
+        reliable, secure, and efficient infrastructure/platform capabilities — not end-user product features.
+
+        BOUNDARY CASES:
+        - If the role's primary focus is cloud/platform infrastructure, SRE, DevOps, or production reliability → INFRA_ENGINEER
+        - If the role builds product features/services and only uses cloud tools incidentally → SOFTWARE_ENGINEER
+        - If the role's primary mandate is security monitoring, AppSec, pentesting, or security controls → CYBERSECURITY
+        - If the role is IT helpdesk/support with little engineering/automation responsibility → OTHERS
+
+        Common Job Titles: Cloud Engineer, Cloud Infrastructure Engineer, Cloud Platform Engineer,
+        Site Reliability Engineer (SRE), Platform Reliability Engineer, Production Engineer, DevOps Engineer,
+        Build Engineer, Release Engineer, CI/CD Engineer, Infrastructure Engineer, Platform Engineer,
+        Systems Engineer (infra/ops), Linux Systems Administrator, Systems Administrator, Kubernetes Engineer,
+        Container Platform Engineer, Observability Engineer, Monitoring Engineer, NOC Engineer,
+        Network Engineer, Network Operations Engineer
+
+        Common Technologies: AWS, GCP, Azure, Linux, Terraform, Pulumi, Ansible, CloudFormation, Docker,
+        Kubernetes, Helm, GitHub Actions, Jenkins, GitLab CI, ArgoCD, Prometheus, Grafana, Datadog,
+        ELK/EFK, OpenTelemetry, Networking (TCP/IP, DNS, VPC, Load Balancers), Bash, Python, Go
+    """,
+    "CYBERSECURITY": """
+        Cybersecurity / Security Engineer / Security Analyst
+
+        WHAT THEY DO: Protects systems, networks, applications, and data by identifying risks, implementing
+        security controls, monitoring for threats, and responding to incidents. Work may be engineering-focused
+        (building security systems/controls) or analyst-focused (SOC monitoring, threat/vulnerability analysis,
+        incident response, GRC with technical security context).
+
+        BOUNDARY CASES:
+        - If the role's primary mandate is security (offensive, defensive, AppSec, cloud security, SOC, IR, IAM) → CYBERSECURITY
+        - If the role is mainly infrastructure/platform reliability with security as a secondary concern → INFRA_ENGINEER
+        - If the role is software engineering building product features (not security products/controls) → SOFTWARE_ENGINEER
+        - If the role is purely compliance/legal/policy with no technical security tooling or operations → NOT_RELEVANT
+
+        Common Job Titles: Cybersecurity Engineer, Security Engineer, Information Security Engineer, InfoSec Engineer,
+        IT Security Engineer, Application Security Engineer (AppSec), Product Security Engineer,
+        Cloud Security Engineer, Infrastructure Security Engineer, Security Analyst, Cybersecurity Analyst,
+        Information Security Analyst, SOC Analyst, Security Operations Center Analyst, Threat Analyst,
+        Threat Detection Engineer, Incident Response Analyst, Incident Response Engineer, DFIR Analyst,
+        Vulnerability Management Analyst, Vulnerability Management Engineer, Penetration Tester, Pentester,
+        Red Team Engineer, Blue Team Engineer, IAM Engineer, Identity and Access Management Engineer,
+        GRC Analyst (technical/security-focused)
+
+        Common Technologies: SIEM (Splunk, Sentinel, Elastic Security), EDR/XDR, IDS/IPS, Firewalls, WAF,
+        Vulnerability scanners, Burp Suite, Metasploit, Nmap, OWASP, Threat intelligence, IAM (Okta, Entra ID),
+        Cloud security tooling, KMS, TLS/PKI, Python, Bash, PowerShell, SQL, MITRE ATT&CK
+    """,
     "OTHERS": """
         Other Technology Roles
 
         WHAT THEY DO: Technology roles that do not fit into any of the defined specialist categories
-        (AIML_ENGINEER, DATA_ENGINEER, DATA_SCIENTIST, DATA_ANALYST, SOFTWARE_ENGINEER). This includes
-        mobile development, quality assurance, DevOps, site reliability, IT operations, security
-        engineering, and other technology-adjacent disciplines. Use this category when the role is clearly
-        within the technology sector but does not map to a more specific category above.
+        (AIML_ENGINEER, DATA_ENGINEER, DATA_SCIENTIST, DATA_ANALYST, SOFTWARE_ENGINEER, INFRA_ENGINEER,
+        CYBERSECURITY). This includes mobile development, quality assurance, IT operations/support, and
+        other technology-adjacent disciplines. Use this category when the role is clearly within the
+        technology sector but does not map to a more specific category above.
 
         BOUNDARY CASES:
         - Mobile development (iOS, Android) → OTHERS
-        - QA / Test Automation Engineer → OTHERS
-        - DevOps / Platform / Infrastructure Engineer (infra-focused, not software product) → OTHERS
-        - Site Reliability Engineer (SRE) → OTHERS
-        - Cybersecurity / Information Security Engineer → OTHERS
-        - IT support, IT operations, systems administration → OTHERS
+        - QA / Test Automation Engineer / SDET → OTHERS
+        - IT support, IT operations, helpdesk, desktop support → OTHERS
+        - Hardware/embedded-adjacent IT roles not covered above → OTHERS
+        - DevOps / SRE / Cloud / Platform / Infrastructure / Network Engineering → INFRA_ENGINEER
+        - Security Engineer / Cybersecurity / SOC / AppSec → CYBERSECURITY
 
         Common Job Titles: Mobile Developer, iOS Engineer, Android Engineer, QA Engineer, Test Engineer,
-        SDET, DevOps Engineer, Site Reliability Engineer (SRE), Infrastructure Engineer, Cloud Engineer,
-        Security Engineer, IT Engineer, Systems Administrator, Network Engineer, Technical Support Engineer
+        SDET, Automation Test Engineer, IT Support Engineer, Desktop Support Engineer, IT Operations Engineer,
+        Technical Support Engineer, Solutions Engineer (implementation/support-focused)
 
         Common Technologies: Swift, Kotlin, React Native, Flutter; Selenium, Cypress, Playwright, Appium;
-        Terraform, Ansible, Helm, Prometheus, Grafana; Cloud platforms (AWS, GCP, Azure) from an
-        infrastructure/operations perspective; Networking, Linux administration
+        Postman, TestRail, JIRA, SQL basics, scripting, endpoint/device management, ticketing systems
     """,
     "NOT_RELEVANT": """
         Not Relevant
@@ -246,7 +301,15 @@ HOURS_OLD_MAX: int = 12
 DB_CLEAN_UP_DAYS_THRESHOLD: int = 14
 
 TECH_JOB_CATEGORIES = frozenset(
-    ["AIML_ENGINEER", "DATA_ENGINEER", "DATA_SCIENTIST", "SOFTWARE_ENGINEER", "TECH_PROG"]
+    [
+        "AIML_ENGINEER",
+        "DATA_ENGINEER",
+        "DATA_SCIENTIST",
+        "SOFTWARE_ENGINEER",
+        "INFRA_ENGINEER",
+        "CYBERSECURITY",
+        "TECH_PROG",
+    ]
 )
 
 BLACKLIST_COMPANIES = frozenset(

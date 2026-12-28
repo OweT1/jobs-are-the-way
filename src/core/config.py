@@ -161,12 +161,16 @@ class Settings(BaseSettings):
     data_scientist_thread_id: str
     data_analyst_thread_id: str
     software_engineer_thread_id: str
+    infra_engineer_thread_id: str
+    cybersecurity_thread_id: str
     others_thread_id: str
     aiml_engineer_intern_thread_id: str
     data_engineer_intern_thread_id: str
     data_scientist_intern_thread_id: str
     data_analyst_intern_thread_id: str
     software_engineer_intern_thread_id: str
+    infra_engineer_intern_thread_id: str
+    cybersecurity_intern_thread_id: str
     others_intern_thread_id: str
     tech_prog_thread_id: str
     not_relevant_thread_id: str
