@@ -21,12 +21,12 @@ class OpenRouterFreeModels(Enum):
     AVAILABLE = "openrouter/free"
 
 
-DEFAULT_LLM_MODELS = (
+DEFAULT_LLM_MODELS = [
     OpenRouterFreeModels.NVIDIA_NEMO_35_SUPER_VL.value,
     OpenRouterFreeModels.NVIDIA_NEMO_3_ULTRA.value,
     OpenRouterFreeModels.NVIDIA_NEMO_35_LIGHTNING.value,
     OpenRouterFreeModels.AVAILABLE.value,
-)
+]
 
 
 class HuggingFaceFreeModels(Enum):
