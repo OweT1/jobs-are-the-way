@@ -1,12 +1,5 @@
 # Standard Library Packages
 from enum import Enum
-from typing import Literal
-
-# Third Party Packages
-from pydantic import BaseModel
-
-# Local Project
-from src.constants import JOB_CATEGORIES
 
 
 # --- LLM Client Model Enums --- #
@@ -31,8 +24,3 @@ DEFAULT_LLM_MODELS = [
 
 class HuggingFaceFreeModels(Enum):
     DEEPSEEK = "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B:nscale"
-
-
-# --- LLM Output Formats --- #
-class JobCategoryOutput(BaseModel):
-    job_category: Literal[*JOB_CATEGORIES]
