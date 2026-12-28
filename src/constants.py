@@ -146,9 +146,9 @@ JOB_CATEGORIES_DESCRIPTIONS = {
 
         BOUNDARY CASES:
         - If the job posting is a named graduate programme or internship programme with broad tech scope → TECH_PROG
-        - If the posting is a direct individual-contributor internship with a specific, well-defined
-          technical role (e.g., "Software Engineering Intern") → classify by the underlying function
-          (SOFTWARE_ENGINEER, DATA_ENGINEER, etc.)
+        - If the title combines a specific technical function with "Graduate" or "Intern"
+          (e.g., "AI Engineer Graduate", "Software Engineering Intern") → classify by the
+          underlying technical function (AIML_ENGINEER, SOFTWARE_ENGINEER, etc.), not TECH_PROG
         - If the programme is for non-tech functions (e.g., finance, HR graduate programmes) → NOT_RELEVANT
 
         Common Job Titles: Graduate Technology Programme, Technology Graduate, Technology Internship
