@@ -13,6 +13,17 @@ SOFTWARE_ENGINEER_ROLES = [
     "Frontend Engineer",
     "Fullstack Engineer",
 ]
+INFRASTRUCTURE_ROLES = [
+    "Cloud Engineer",
+    "Site Reliability Engineer",
+    "DevOps Engineer",
+    "Systems Engineer",
+    "Network Engineer",
+]
+CYBERSECURITY_ROLES = [
+    "Cybersecurity Engineer",
+    "Cybersecurity Analyst",
+]
 
 ALL_ROLES_FT = [
     *AIML_ENGINEER_ROLES,
@@ -20,6 +31,8 @@ ALL_ROLES_FT = [
     *DATA_SCIENTIST_ROLES,
     *DATA_ANALYST_ROLES,
     *SOFTWARE_ENGINEER_ROLES,
+    *INFRASTRUCTURE_ROLES,
+    *CYBERSECURITY_ROLES,
 ]
 
 ALL_ROLES_INTERN = [f"{role} Intern" for role in ALL_ROLES_FT]
