@@ -1,31 +1,40 @@
+from .categorization import get_job_category_decision
 from .client import (
+    CascadingDecisionsClient,
+    DecisionsClient,
     HuggingFaceLLMClient,
     LLMClient,
     OpenRouterLLMClient,
     build_cascading_client,
+    build_cascading_decisions_client,
+    build_decisions_client_pool,
     build_openrouter_cascading_client,
+    get_decisions_cascade,
 )
 from .constants import (
+    DEFAULT_DECISION_MODELS,
     DEFAULT_LLM_MODELS,
     HuggingFaceFreeModels,
+    OpenRouterDecisionModels,
     OpenRouterFreeModels,
 )
-from .decisions import (
-    CascadingDecisionsClient,
+from .models import (
+    ChoiceAnswer,
+    DecisionAnswer,
     DecisionAnswerError,
     DecisionQuestion,
     DecisionResponse,
-    DecisionsClient,
-    OpenRouterDecisionModels,
-    build_cascading_decisions_client,
-    get_category_decision_question,
-    get_job_category_decision,
-)
-from .models import (
+    DecisionUsage,
     JobCategoryOutput,
+    NoulAnswer,
     ResponseOutput,
+    ScoreAnswer,
 )
-from .prompts import get_category_prompt, get_job_descriptions
+from .prompts import (
+    get_category_decision_question,
+    get_category_prompt,
+    get_job_descriptions,
+)
 
 __all__ = [
     "CascadingDecisionsClient",
@@ -49,4 +58,21 @@ __all__ = [
     "get_category_prompt",
     "get_job_category_decision",
     "get_job_descriptions",
+    "DEFAULT_DECISION_MODELS",
+    "CascadingDecisionsClient",
+    "ChoiceAnswer",
+    "DecisionAnswer",
+    "DecisionAnswerError",
+    "DecisionQuestion",
+    "DecisionResponse",
+    "DecisionUsage",
+    "DecisionsClient",
+    "NoulAnswer",
+    "OpenRouterDecisionModels",
+    "ScoreAnswer",
+    "build_cascading_decisions_client",
+    "build_decisions_client_pool",
+    "get_category_decision_question",
+    "get_decisions_cascade",
+    "get_job_category_decision",
 ]

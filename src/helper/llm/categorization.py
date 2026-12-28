@@ -6,10 +6,11 @@ from loguru import logger
 
 # Local Project
 from src.constants import JOB_CATEGORIES
-from src.helper.llm.decisions.client import CascadingDecisionsClient, DecisionsClient
-from src.helper.llm.decisions.constants import DEFAULT_DECISION_MODELS
-from src.helper.llm.decisions.models import DecisionAnswerError
-from src.helper.llm.decisions.prompts import get_category_decision_question
+
+from .client import CascadingDecisionsClient, DecisionsClient
+from .constants import DEFAULT_DECISION_MODELS
+from .models import DecisionAnswerError
+from .prompts import get_category_decision_question
 
 
 async def get_job_category_decision(

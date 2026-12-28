@@ -7,8 +7,8 @@ from loguru import logger
 
 # Local Project
 from src.errors import is_rate_limit_error
-from src.helper.llm.decisions.constants import DEFAULT_DECISION_MODELS
-from src.helper.llm.decisions.models import DecisionAnswerError, DecisionResponse
+from src.helper.llm.constants import DEFAULT_DECISION_MODELS
+from src.helper.llm.models import DecisionAnswerError, DecisionResponse
 
 from .base import DecisionsClient
 
